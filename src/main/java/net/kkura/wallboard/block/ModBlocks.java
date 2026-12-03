@@ -2,7 +2,6 @@ package net.kkura.wallboard.block;
 
 import net.kkura.wallboard.WallBoard;
 import net.kkura.wallboard.block.custom.ScreenBlock;
-import net.minecraft.client.tutorial.Tutorial;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
