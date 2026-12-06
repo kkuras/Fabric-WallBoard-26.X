@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -32,9 +33,12 @@ public class ScreenBlockRenderer implements BlockEntityRenderer<ScreenBlockEntit
                                    ModelFeatureRenderer.@Nullable CrumblingOverlay crumblingOverlay) {
         BlockEntityRenderer.super.extractRenderState(blockEntity, state, tickProgress, cameraPos, crumblingOverlay);
 
+        state.setFacing(blockEntity.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING));
         state.setText(blockEntity.getText());
         state.setFontSize(blockEntity.getFontSize());
     }
+
+
 
     @Override
     public void submit(ScreenBlockRenderState state, PoseStack poseStack,
@@ -42,9 +46,12 @@ public class ScreenBlockRenderer implements BlockEntityRenderer<ScreenBlockEntit
 
         poseStack.pushPose();
 
-        poseStack.translate(0.5, 1.0, 0.5);
-        poseStack.mulPose(Axis.XP.rotationDegrees(90));
-        poseStack.scale(1 / 18f, 1 / 18f, 1 / 18f);
+        poseStack.translate(0.5, 0, 0.5);
+        poseStack.mulPose(Axis.YP.rotationDegrees(-state.getFacing().toYRot()));
+        poseStack.translate(-0.5, 0, -0.5);
+
+        poseStack.translate(0.5, 0.5, 1.01);
+        poseStack.scale(1 / 18f, -1 / 18f, 1 / 18f);
 
         String text = state.getText();
 
